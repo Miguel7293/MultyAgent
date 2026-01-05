@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HouseLayout",
+  "type": "object",
+  "properties": {
+    "layout_type": { "type": "string" },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "dimensions": { "type": "string" },
+          "area_sqm": { "type": "number" }
+        },
+        "required": ["name", "area_sqm"]
+      }
+    }
+  },
+  "required": ["rooms"]
+}

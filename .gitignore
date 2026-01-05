@@ -1,0 +1,34 @@
+# --- Entornos Virtuales (En cualquier nivel) ---
+# Esto ignorará .venv en la raíz Y dentro de project_3d_...
+.venv/
+**/.venv/
+venv/
+**/venv/
+env/
+
+# --- Python ---
+__pycache__/
+**/*__pycache__*
+*.pyc
+*.pyo
+*.pyd
+
+# --- Variables de Entorno (SEGURIDAD) ---
+.env
+**/.env
+
+# --- Archivos Generados por tu Proyecto ---
+# Ignorar los modelos 3D generados para no llenar el Git
+assets/models/*.glb
+# Ignorar JSONs temporales si quieres
+# assets/json/*.json
+
+# --- CrewAI & Logs ---
+logs/
+**/logs/
+*.db
+**/knowledge/
+
+# --- IDEs ---
+.vscode/
+.idea/

@@ -1,0 +1,30 @@
+{
+  "total_cost": 185750.0,
+  "currency": "USD",
+  "material_list": [
+    {
+      "item": "cement",
+      "cost": 12050.0
+    },
+    {
+      "item": "bricks",
+      "cost": 4500.0
+    },
+    {
+      "item": "steel",
+      "cost": 17000.0
+    },
+    {
+      "item": "sand",
+      "cost": 1050.0
+    },
+    {
+      "item": "gravel",
+      "cost": 2000.0
+    },
+    {
+      "item": "wood",
+      "cost": 45000.0
+    }
+  ]
+}

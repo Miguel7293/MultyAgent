@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Casas 3D con IA</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>🏗️ Arquitecto IA Multi-Agente</h1>
+        
+        <form id="designForm">
+            <div class="form-group">
+                <label>Estilo Arquitectónico:</label>
+                <select id="style" required>
+                    <option value="Modern Minimalist">Moderno Minimalista</option>
+                    <option value="Traditional Colonial">Colonial Tradicional</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Tamaño de Familia:</label>
+                <input type="number" id="familySize" value="4" required>
+            </div>
+            <div class="form-group">
+                <label>Ubicación:</label>
+                <input type="text" id="location" value="Zona Urbana" required>
+            </div>
+            <button type="submit" id="generateBtn">Generar Diseño y Modelo 3D</button>
+        </form>
+
+        <div id="loading" style="display: none;">
+            <p>🤖 Los agentes están trabajando... (Esto puede tomar 1-2 minutos)</p>
+            <div class="spinner"></div>
+        </div>
+
+        <div id="results" style="display: none;">
+            <h2>🏠 Modelo 3D Generado</h2>
+            <div id="3d-container" style="width: 100%; height: 500px; background: #ddd; position: relative;"></div>
+            
+            <h3>📊 Resumen de Costos</h3>
+            <div id="budget-container"></div>
+        </div>
+    </div>
+
+    <script type="module" src="/static/main.js"></script>
+</body>
+</html>

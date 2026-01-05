@@ -1,0 +1,1 @@
+{"type":"object","title":"Response Format","required":[],"properties":{"materials":{"type":"array","items":{"anyOf":[{"type":"string"},{"type":"number"},{"type":"boolean"},{"type":"object"}]}},"roof_type":{"type":"string"},"window_ratio":{"type":"number"},"architectural_style":{"type":"string"}}}

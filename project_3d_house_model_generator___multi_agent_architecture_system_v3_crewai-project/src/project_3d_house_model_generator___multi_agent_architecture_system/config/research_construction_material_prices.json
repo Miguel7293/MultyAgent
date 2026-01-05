@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MaterialPrices",
+  "type": "object",
+  "properties": {
+    "market_prices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "material": { "type": "string" },
+          "price_per_unit": { "type": "number" },
+          "currency": { "type": "string" },
+          "source": { "type": "string" }
+        },
+        "required": ["material", "price_per_unit", "currency"]
+      }
+    }
+  },
+  "required": ["market_prices"]
+}

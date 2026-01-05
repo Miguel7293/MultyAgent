@@ -1,0 +1,7 @@
+README.md
+pyproject.toml
+proyectocrew.egg-info/PKG-INFO
+proyectocrew.egg-info/SOURCES.txt
+proyectocrew.egg-info/dependency_links.txt
+proyectocrew.egg-info/requires.txt
+proyectocrew.egg-info/top_level.txt

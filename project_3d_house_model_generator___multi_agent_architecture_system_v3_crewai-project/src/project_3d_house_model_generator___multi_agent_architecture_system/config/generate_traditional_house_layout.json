@@ -1,0 +1,1 @@
+{"type":"object","title":"Response Format","required":[],"properties":{"rooms":{"type":"array","items":{"anyOf":[{"type":"string"},{"type":"number"},{"type":"boolean"},{"type":"object"}]}},"layout_type":{"type":"string"},"lighting_score":{"type":"number"},"circulation_score":{"type":"number"}}}

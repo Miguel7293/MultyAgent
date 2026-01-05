@@ -1,0 +1,1 @@
+{"type":"object","title":"Response Format","required":[],"properties":{"justification":{"type":"string"},"selected_layout":{"type":"string"},"evaluation_summary":{"type":"object"}}}

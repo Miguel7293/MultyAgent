@@ -1,0 +1,1 @@
+{"type":"object","title":"Response Format","required":[],"properties":{"summary":{"type":"string"},"key_features":{"type":"array","items":{"anyOf":[{"type":"string"},{"type":"number"},{"type":"boolean"},{"type":"object"}]}},"recommended_next_steps":{"type":"array","items":{"anyOf":[{"type":"string"},{"type":"number"},{"type":"boolean"},{"type":"object"}]}}}}

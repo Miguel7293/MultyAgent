@@ -1,0 +1,266 @@
+---
+process_input_data:
+  description: |-
+    Process and normalize the user input for the 3D house design system.
+    If input_type is "polygon":
+    - Convert polygon coordinates into an array of objects with x and y numeric values.
+    If input_type is "image":
+    - Set image_reference to a non-empty string describing the image source.
+    - Set normalized_plot to an empty array.
+    IMPORTANT:
+    - image_reference must ALWAYS be a string (use "N/A" if not applicable).
+    - normalized_plot must ALWAYS be an array.
+    - Return JSON only.
+  expected_output: |-
+    {
+      "input_type": "polygon | image",
+      "normalized_plot": [
+        { "x": number, "y": number }
+      ],
+      "image_reference": "string",
+      "units": "meters",
+      "status": "ready"
+    }
+  agent: input_interpreter_specialist
+extract_plot_geometry_from_image:
+  description: |-
+    Analyze the provided land plot image and extract its geometric boundaries.
+    This task is executed only when input_type is "image".
+    If no image is provided, return a status indicating that extraction was skipped.
+    The task must infer an approximate polygon representing the plot shape
+    and return structured JSON only.
+  expected_output: |-
+    {
+      "extracted_polygon": [[x1, y1], [x2, y2], [x3, y3]],
+      "confidence": 0.0,
+      "status": "extracted | skipped"
+    }
+  agent: vision_analysis_specialist
+  context:
+  - process_input_data
+analyze_site_constraints_and_opportunities:
+  description: |-
+    Analyze the land plot geometry to determine architectural constraints
+    and opportunities.
+    Use the normalized polygon (or extracted polygon from image analysis)
+    to evaluate:
+    - Buildable area
+    - Orientation advantages
+    - Potential access points
+    - Spatial constraints
+    This task must return structured architectural site analysis data in JSON.
+  expected_output: |-
+    {
+      "buildable_area": number,
+      "orientation": "north | south | east | west",
+      "recommended_access": "north | south | east | west",
+      "constraints": [
+        "string"
+      ],
+      "opportunities": [
+        "string"
+      ]
+    }
+  agent: site_analysis_expert
+  context:
+  - process_input_data
+  - extract_plot_geometry_from_image
+generate_modern_house_layout:
+  description: |-
+    Generate a modern house layout based on the site analysis.
+    The layout should prioritize:
+    - Open spaces
+    - Natural lighting
+    - Functional integration of living areas
+    Use the site constraints and opportunities provided.
+    Return a complete layout proposal in structured JSON.
+  expected_output: |-
+    {
+      "layout_type": "modern",
+      "rooms": [
+        {
+          "name": "string",
+          "area": number
+        }
+      ],
+      "circulation_score": number,
+      "lighting_score": number
+    }
+  agent: modern_layout_designer
+  context:
+  - analyze_site_constraints_and_opportunities
+generate_traditional_house_layout:
+  description: |-
+    Generate a traditional house layout based on the site analysis.
+    The layout should emphasize:
+    - Clear room separation
+    - Formal circulation paths
+    - Conventional architectural principles
+    Use the site constraints and opportunities provided.
+    Return a complete layout proposal in structured JSON.
+  expected_output: |-
+    {
+      "layout_type": "traditional",
+      "rooms": [
+        {
+          "name": "string",
+          "area": number
+        }
+      ],
+      "circulation_score": number,
+      "lighting_score": number
+    }
+  agent: traditional_layout_designer
+  context:
+  - analyze_site_constraints_and_opportunities
+validate_and_select_optimal_layout:
+  description: |-
+    Evaluate and compare the modern and traditional house layouts.
+    Use quantitative and qualitative criteria including:
+    - Circulation efficiency
+    - Natural lighting
+    - Compliance with site constraints
+    - Overall spatial efficiency
+    Select the optimal layout and provide a clear justification.
+    This task must NOT generate new layouts.
+    It must only evaluate and select among existing proposals.
+    Return structured JSON only.
+  expected_output: |-
+    {
+      "selected_layout": "modern | traditional",
+      "evaluation_summary": {
+        "modern_score": number,
+        "traditional_score": number
+      },
+      "justification": "string"
+    }
+  agent: layout_validation_specialist
+  context:
+  - generate_modern_house_layout
+  - generate_traditional_house_layout
+apply_architectural_style_and_details:
+  description: |-
+    Apply architectural style parameters to the selected house layout.
+    Translate high-level style preferences into concrete design attributes
+    such as roof type, window proportions, and material palette.
+    Do not modify the layout structure.
+    Only enrich it with architectural style details.
+    Return structured JSON only.
+  expected_output: |-
+    {
+      "architectural_style": "string",
+      "roof_type": "string",
+      "window_ratio": number,
+      "materials": [
+        "string"
+      ]
+    }
+  agent: architectural_style_specialist
+  context:
+  - validate_and_select_optimal_layout
+generate_3d_house_model:
+  description: |-
+    Generate a conceptual 3D house model representation
+    based on the selected layout and applied architectural style.
+    Translate rooms, floors, and structural elements into
+    a structured geometric description.
+    Do not generate visual renders.
+    Do not use external 3D engines.
+    Return structured JSON only.
+  expected_output: |-
+    {
+      "floors": number,
+      "house_footprint": {
+        "width": number,
+        "depth": number
+      },
+      "layout": {
+        "rooms": [
+          {
+            "name": "string",
+            "floor": number,
+            "x": number,
+            "y": number,
+            "width": number,
+            "depth": number,
+            "height": number
+          }
+        ]
+      },
+      "roof": {
+        "type": "Flat"
+      }
+    }
+  agent: house_3d_modeling_specialist
+  context:
+  - apply_architectural_style_and_details
+quantify_construction_materials:
+  description: Analyze the 3D house model geometry and specifications to calculate
+    precise material quantities required for construction. Focus on estimating quantities
+    for cement, bricks, steel, sand, gravel, and wood based on the model's structural
+    requirements, wall dimensions, foundation specifications, and building code requirements
+    for {plot_location}. Use the detailed 3D model data to perform quantity surveying
+    calculations.
+  expected_output: 'A JSON object containing material quantities: {"materials": [{"name":
+    "cement", "quantity": 50.5, "unit": "tons"}, {"name": "bricks", "quantity": 15000,
+    "unit": "pieces"}, {"name": "steel", "quantity": 2.5, "unit": "tons"}, {"name":
+    "sand", "quantity": 30, "unit": "cubic_meters"}, {"name": "gravel", "quantity":
+    25, "unit": "cubic_meters"}, {"name": "wood", "quantity": 8, "unit": "cubic_meters"}]}'
+  agent: construction_engineering_specialist
+  context:
+  - generate_3d_house_model
+research_construction_material_prices:
+  description: Research current market prices for construction materials by searching
+    construction suppliers, hardware stores, and building material vendors in {plot_location}.
+    Use the material list from the previous task to query specific prices for cement,
+    bricks, steel, sand, gravel, and wood. Search multiple sources including Home
+    Depot, Lowe's, local suppliers, and specialty building material vendors to get
+    comprehensive pricing data.Return ONLY valid JSON. Do not include comments, trailing commas, or markdown formatting like ```json.
+  expected_output: 'A JSON object containing market prices: {"market_prices": [{"material":
+    "cement", "price_per_unit": 120.50, "currency": "USD", "source": "Home Depot"},
+    {"material": "bricks", "price_per_unit": 0.45, "currency": "USD", "source": "Local
+    Supplier"}, {"material": "steel", "price_per_unit": 850.00, "currency": "USD",
+    "source": "Steel Warehouse"}, {"material": "sand", "price_per_unit": 35.00, "currency":
+    "USD", "source": "Construction Supply"}, {"material": "gravel", "price_per_unit":
+    40.00, "currency": "USD", "source": "Aggregate Supply"}, {"material": "wood",
+    "price_per_unit": 450.00, "currency": "USD", "source": "Lumber Yard"}]}'
+  agent: construction_market_research_specialist
+  context:
+  - quantify_construction_materials
+calculate_total_construction_budget:
+  description: Combine material quantities and market prices to produce a comprehensive
+    construction budget estimate. Calculate total project costs including materials,
+    labor rates for {plot_location}, equipment rental, permits, inspections, and contingencies.
+    Apply regional labor multipliers and include typical construction overhead costs
+    to provide an accurate total budget estimate for the house construction project.
+  expected_output: 'A JSON object containing the complete budget estimate: {"total_cost":
+    185750.00, "currency": "USD", "breakdown": {"materials": 89250.00, "labor": 75000.00,
+    "other_costs": 21500.00}, "cost_details": {"permits": 3500.00, "equipment_rental":
+    8000.00, "contingency": 10000.00}, "labor_breakdown": {"foundation": 15000.00,
+    "framing": 25000.00, "electrical": 12000.00, "plumbing": 10000.00, "finishing":
+    13000.00}}'
+  agent: construction_cost_analyst
+  context:
+  - research_construction_material_prices
+create_visual_previews_and_presentations:
+  description: |-
+    Prepare user-facing presentation outputs for the generated 3D house model.
+    Summarize the design, layout choice, and architectural style
+    in a clear and understandable way.
+    Do not modify the model.
+    Do not generate new geometry.
+    Return structured JSON only.
+  expected_output: |-
+    {
+      "summary": "string",
+      "key_features": [
+        "string"
+      ],
+      "recommended_next_steps": [
+        "string"
+      ]
+    }
+  agent: visualization_preview_specialist
+  context:
+  - generate_3d_house_model
+  - calculate_total_construction_budget

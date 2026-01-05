@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proyectocrew"
+version = "0.1.0"
+description = "Multi-agent architectural design system with CrewAI, FastAPI and Blender"
+requires-python = ">=3.10"
+
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "crewai",
+    "crewai-tools",
+    "pydantic"
+]
+
+[tool.setuptools]
+package-dir = {"" = "project_3d_house_model_generator___multi_agent_architecture_system/src"}
+
+[tool.setuptools.packages.find]
+where = [
+    "project_3d_house_model_generator___multi_agent_architecture_system/src"
+]

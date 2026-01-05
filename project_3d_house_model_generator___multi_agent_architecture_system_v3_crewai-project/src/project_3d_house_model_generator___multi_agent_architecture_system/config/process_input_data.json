@@ -1,0 +1,1 @@
+{"type":"object","title":"Response Format","required":[],"properties":{"units":{"type":"string"},"status":{"type":"string"},"input_type":{"type":"string"},"image_reference":{"type":"string"},"normalized_plot":{"type":"array","items":{"anyOf":[{"type":"string"},{"type":"number"},{"type":"boolean"},{"type":"object"}]}}}}
